@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Shopping Dress</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(120deg, #fffbe6 0%, #ffe0e9 100%);
+                min-height: 100vh;
+            }
+            header {
+                background: linear-gradient(90deg, #fffbe6 0%, #ffe0e9 100%);
+                box-shadow: 0 2px 12px rgba(255, 204, 51, 0.08);
+                padding: 10px 0;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+            }
+            nav {
+                gap: 24px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            nav a {
+                margin-right: 16px;
+                text-decoration: none;
+                color: #222;
+                padding: 10px 22px;
+                border-radius: 8px;
+                font-weight: 600;
+                font-size: 18px;
+                letter-spacing: 0.5px;
+                transition: 
+                    background 0.3s,
+                    color 0.3s,
+                    box-shadow 0.3s,
+                    transform 0.2s;
+                box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+                position: relative;
+                overflow: hidden;
+            }
+            nav a::before {
+                content: "";
+                position: absolute;
+                left: 0; top: 0;
+                width: 100%; height: 100%;
+                background: linear-gradient(90deg, #ffb347 0%, #ffcc33 100%);
+                opacity: 0;
+                transition: opacity 0.3s;
+                z-index: -1;
+            }
+            nav a:hover, nav a:focus {
+                color: #fff;
+                box-shadow: 0 4px 16px rgba(255, 204, 51, 0.15);
+                transform: translateY(-2px) scale(1.08);
+                text-decoration: underline;
+                outline: none;
+            }
+            nav a:hover::before, nav a:focus::before {
+                opacity: 1;
+            }
+            .heading {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                padding: 18px 40px 0 40px;
+                background: rgba(255,255,255,0.7);
+                border-radius: 0 0 18px 18px;
+                box-shadow: 0 2px 8px rgba(255, 204, 51, 0.08);
+            }
+            .heading img {
+                border-radius: 12px;
+                box-shadow: 0 2px 8px rgba(255, 204, 51, 0.15);
+                animation: logoPop 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+            }
+            @keyframes logoPop {
+                0% { transform: scale(0.7) rotate(-10deg); opacity: 0; }
+                80% { transform: scale(1.1) rotate(3deg); opacity: 1; }
+                100% { transform: scale(1) rotate(0); }
+            }
+            .search {
+                display: flex;
+                align-items: center;
+                margin-left: 20px;
+            }
+            input[type="text"] {
+                width: 350px;
+                height: 40px;
+                border-radius: 20px;
+                border: 1px solid #ffb347;
+                padding: 0 18px;
+                font-size: 16px;
+                outline: none;
+                transition: box-shadow 0.3s, border 0.3s;
+                box-shadow: 0 1px 4px rgba(255, 204, 51, 0.08);
+            }
+            input[type="text"]:focus {
+                border: 2px solid #ffb347;
+                box-shadow: 0 2px 12px rgba(255, 204, 51, 0.18);
+            }
+            .heading h3, .heading h4 {
+                margin: 0 10px;
+                font-weight: 500;
+                color: #b85c38;
+                cursor: pointer;
+                transition: color 0.2s;
+            }
+            .heading h3:hover, .heading h4:hover {
+                color: #ffb347;
+                text-shadow: 0 2px 8px #ffe0e9;
+            }
+            .heading a {
+                text-decoration: none;
+            }
+            hr {
+                border: none;
+                border-top: 1.5px solid #ffe0e9;
+                margin: 0 0 10px 0;
+            }
+            .main-banner {
+                width: 100%;
+                max-width: 1500px;
+                height: 400px;
+                object-fit: cover;
+                border-radius: 18px;
+                margin: 30px auto 30px auto;
+                display: block;
+                box-shadow: 0 4px 24px rgba(255, 204, 51, 0.13);
+                animation: bannerFade 1.2s;
+            }
+            @keyframes bannerFade {
+                from { opacity: 0; transform: scale(1.05);}
+                to { opacity: 1; transform: scale(1);}
+            }
+            .features {
+                display: flex;
+                justify-content: center;
+                gap: 40px;
+                margin: 30px 0 40px 0;
+            }
+            .feature-item {
+                background: #fffbe6;
+                border-radius: 12px;
+                padding: 18px 28px;
+                box-shadow: 0 2px 8px rgba(255, 204, 51, 0.10);
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 18px;
+                font-weight: 500;
+                color: #b85c38;
+                transition: transform 0.2s, box-shadow 0.2s;
+                animation: featurePop 1.2s;
+            }
+            .feature-item:hover {
+                transform: scale(1.07) rotate(-2deg);
+                box-shadow: 0 6px 24px rgba(255, 204, 51, 0.18);
+            }
+            @keyframes featurePop {
+                0% { transform: scale(0.8) translateY(30px); opacity: 0; }
+                100% { transform: scale(1) translateY(0); opacity: 1; }
+            }
+            .feature-item img {
+                width: 36px;
+                height: 36px;
+            }
+            .heading1 {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 28px;
+                justify-content: center;
+                margin: 0 0 40px 0;
+            }
+            .more {
+                display: grid;
+                gap: 10px;
+                background: #fff;
+                border-radius: 16px;
+                box-shadow: 0 2px 12px rgba(255, 204, 51, 0.10);
+                padding: 12px;
+                transition: transform 0.3s, box-shadow 0.3s;
+                cursor: pointer;
+                position: relative;
+                overflow: hidden;
+                animation: cardAppear 1.2s;
+            }
+            .more:hover {
+                transform: translateY(-10px) scale(1.05) rotate(-2deg);
+                box-shadow: 0 8px 32px rgba(255, 204, 51, 0.18);
+            }
+            @keyframes cardAppear {
+                0% { opacity: 0; transform: scale(0.8) translateY(40px);}
+                100% { opacity: 1; transform: scale(1) translateY(0);}
+            }
+            .more img {
+                align-items: center;
+                width: 150px;
+                height: 200px;
+                border-radius: 10px;
+                object-fit: cover;
+                box-shadow: 0 2px 8px rgba(255, 204, 51, 0.10);
+                transition: filter 0.3s;
+            }
+            .more:hover img {
+                filter: brightness(1.08) saturate(1.2);
+            }
+            @media (max-width: 900px) {
+                .main-banner { height: 220px; }
+                .heading1 .more img { width: 110px; height: 140px; }
+                .features { flex-direction: column; gap: 18px; }
+            }
+            @media (max-width: 600px) {
+                .heading { flex-direction: column; gap: 8px; padding: 10px; }
+                .main-banner { height: 120px; }
+                .heading1 { gap: 10px; }
+                .more img { width: 80px; height: 100px; }
+                nav { flex-wrap: wrap; gap: 8px; }
+                nav a { font-size: 15px; padding: 7px 10px; }
+            }
+            /* Chatbot styles */
+            #chatbot-widget {
+                position: fixed;
+                bottom: 100px;
+                right: 30px;
+                width: 340px;
+                font-family: inherit;
+                z-index: 9999;
+                box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+                border-radius: 16px 16px 0 0;
+                background: #fffbe6;
+                overflow: hidden;
+                transition: box-shadow 0.3s;
+            }
+            #chatbot-header {
+                background: linear-gradient(90deg, #ffb347 0%, #ffcc33 100%);
+                color: #fff;
+                padding: 14px 18px;
+                font-size: 18px;
+                font-weight: 600;
+                cursor: pointer;
+                user-select: none;
+            }
+            #chatbot-close {
+                font-size: 18px;
+                margin-left: 10px;
+            }
+            #chatbot-body {
+                display: flex;
+                flex-direction: column;
+                height: 340px;
+                background: #fff;
+                border-top: 1px solid #ffe0e9;
+            }
+            #chatbot-messages {
+                flex: 1;
+                padding: 14px;
+                overflow-y: auto;
+                font-size: 15px;
+            }
+            .chatbot-message {
+                margin-bottom: 12px;
+                display: flex;
+                flex-direction: column;
+            }
+            .chatbot-user {
+                align-self: flex-end;
+                background: #ffe0e9;
+                color: #b85c38;
+                padding: 8px 14px;
+                border-radius: 16px 16px 2px 16px;
+                max-width: 80%;
+                margin-bottom: 2px;
+                animation: fadeIn 0.3s;
+            }
+            .chatbot-bot {
+                align-self: flex-start;
+                background: #fffbe6;
+                color: #b85c38;
+                padding: 8px 14px;
+                border-radius: 16px 16px 16px 2px;
+                max-width: 80%;
+                margin-bottom: 2px;
+                animation: fadeIn 0.3s;
+            }
+            #chatbot-form {
+                display: flex;
+                border-top: 1px solid #ffe0e9;
+                padding: 8px;
+                background: #fff;
+            }
+            #chatbot-input {
+                flex: 1;
+                padding: 8px 12px;
+                border-radius: 12px;
+                border: 1px solid #ffb347;
+                font-size: 15px;
+                outline: none;
+                margin-right: 8px;
+            }
+            #chatbot-form button {
+                background: linear-gradient(90deg, #ffb347 0%, #ffcc33 100%);
+                color: #fff;
+                border: none;
+                border-radius: 10px;
+                padding: 0 18px;
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.2s;
+            }
+            #chatbot-form button:hover {
+                background: linear-gradient(90deg, #ffcc33 0%, #ffb347 100%);
+            }
+            @media (max-width: 600px) {
+                #chatbot-widget { width: 98vw; right: 1vw; bottom: 70px; }
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px);}
+                to { opacity: 1; transform: translateY(0);}
+            }
+            #chatbot-body {
+                display: none;
+            }
+            #chatbot-widget.open #chatbot-body {
+                display: flex;
+            }
+            /* Microphone button styles */
+            #mic-btn {
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                width: 56px;
+                height: 56px;
+                border: none;
+                outline: none;
+                background: transparent;
+                cursor: pointer;
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: box-shadow 0.2s, transform 0.2s;
+            }
+            #mic-btn:active {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 4px #ffb34744;
+            }
+            #mic-btn.listening svg {
+                animation: pulse 1s infinite;
+            }
+            @keyframes pulse {
+                0% { box-shadow: 0 0 0 0 #ffb34755; }
+                70% { box-shadow: 0 0 0 12px #ffb34711; }
+                100% { box-shadow: 0 0 0 0 #ffb34700; }
+            }
+        </style>
+    </head>
+    <body>
+        <hr>
+        <div class="heading">
+            <img src="./primepick.png" width="100px" height="75px">
+            <div class="search">
+                <form action="/search">
+                    <input type="text" name="q" placeholder="🔍 Try Saree, Kurti or Search by Product Code">
+                </form>
+            </div>
+            <h3>Become a supplier</h3>
+            <a href="placing oder.html"><h3>Place order</h3></a>
+            <h4>Profile</h4>
+            <h4>Cart</h4>
+        </div>
+        <hr>
+        <header>
+            <nav>
+                <a href="tops different.html">Women dress</a>
+                <a href="menss.html">Men</a>
+                <a href="kitchen.html">Home & kitchen</a>
+                <a href="beauty.html">Beauty products</a>
+                <a href="foot wear.html">Foot Wear</a>
+                <a href=".html">Kids</a>
+                <a href="foot wear.html">Shoes & slippers</a>
+                <a href="#jewellery">Jewellery products</a>
+                <a href="#kid">School tools</a>
+                <a href="#daily">Daily wear</a>
+            </nav>
+        </header>
+        <img class="main-banner" src="https://images.meesho.com/images/marketing/1744698265981.webp" alt="Main Banner">
+        <div class="features">
+            <div class="feature-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="7 Days Easy Return">
+                <span>7 Days Easy Return</span>
+            </div>
+            <div class="feature-item">
+                <img src="https://cdn-icons-png.flaticon.com/512/891/891462.png" alt="Cash on Delivery">
+                <span>Cash on Delivery</span>
+            </div>
+            <div class="feature-item">
+                <img src="" alt="Lowest Prices">
+                <span>Lowest Prices</span>
+            </div>
+        </div>
+        <div class="heading1">
+            <div class="more">
+                <a href="praveena 1women.html">
+                    <img src="https://images.meesho.com/images/marketing/1744722796811.webp" alt="Women Dress">
+                </a>
+            </div>
+            <div class="more">
+                <a href="menss.html">
+                    <img src="https://images.meesho.com/images/marketing/1744635113661.webp" alt="Men Fashion">
+                </a>
+            </div>
+            <div class="more">
+                <a href="praveena3 kids.html">
+                    <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/kids-dress/v/f/e/1-2-years-na01-haji-original-imahf3bs6gvhqu9j.jpeg?q=70" alt="Kids">
+                </a>
+            </div>
+            <div class="more">
+                <a href="foot wear.html">
+                    <img src="https://images.meesho.com/images/marketing/1744635139351.webp" alt="Foot Wear">
+                </a>
+            </div>
+            <div class="more">
+                <a href="kitchen.html">
+                    <img src="https://rukminim2.flixcart.com/image/240/240/xif0q/washing-machine-new/k/5/t/-original-imaha7fqfpyghhyj.jpeg?q=60" alt="Kitchen">
+                </a>
+            </div>
+            <div class="more">
+                <a href="beauty.html">
+                    <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/headphone/j/f/m/tws-airpod-black-earbud-techio-original-imahdhf4wbccgyan.jpeg?q=60" alt="Beauty">
+                </a>
+            </div>
+            <div class="more">
+                <img src="https://rukminim2.flixcart.com/image/420/420/xif0q/motorcycle/j/h/p/-original-imahgyjzyuzkt9gy.jpeg?q=60" alt="Motorcycle">
+            </div>
+            <div class="more">
+                <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/watch/d/u/e/-original-imahfvmd2kzegph6.jpeg?q=70" alt="Watch">
+            </div>
+            <div class="more">
+                <img src="https://rukminim2.flixcart.com/image/612/612/l5iid8w0/curtain/c/w/j/blue-blossoms-213-door-fs2pc001353dr-eyelet-fashion-string-original-imagg68893hsxpak.jpeg?q=70" alt="Product 1">
+            </div>
+            <div class="more">
+                <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/dress/w/p/a/m-sfdrss12682-sassafras-original-imah9xft5ebhcwhr.jpeg?q=70" alt="Product 2">
+            </div>
+            <div class="more">
+                <img src="https://rukminim2.flixcart.com/image/612/612/xif0q/hand-messenger-bag/a/g/n/-original-imahfttejgg66r6k.jpeg?q=70" alt="Product 3">
+            </div>
+            <div class="more">
+                <img src="https://rukminim2.flixcart.com/image/612/612/l12h1u80/jean/k/g/3/30-jeans-blue2-1-zayla-original-imagcpy7rpfgwa2b.jpeg?q=70" alt="Product 4">
+            </div>
+        </div>
+        <!-- Chatbot Widget Start -->
+        <div id="chatbot-widget">
+            <div id="chatbot-header" onclick="toggleChatbot()">
+                <span>💬 Chat with us</span>
+                <span id="chatbot-close" style="float:right;cursor:pointer;">✖</span>
+            </div>
+            <div id="chatbot-body">
+                <div id="chatbot-messages"></div>
+                <form id="chatbot-form" onsubmit="return sendMessage();">
+                    <input type="text" id="chatbot-input" placeholder="Type your message..." autocomplete="off" required />
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </div>
+        <!-- Microphone Button Start -->
+        <button id="mic-btn" title="Voice Command">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="#fff" style="background:#ffb347; border-radius:50%; box-shadow:0 2px 8px #ffb34788;">
+                <circle cx="12" cy="12" r="12" fill="#ffb347"/>
+                <path d="M12 15a3 3 0 0 0 3-3V7a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 5 5 0 0 1-10 0 1 1 0 1 0-2 0 7 7 0 0 0 6 6.92V21a1 1 0 1 0 2 0v-2.08A7 7 0 0 0 17 12z" fill="#fff"/>
+            </svg>
+        </button>
+        <!-- Scripts for Chatbot and Mic -->
+        <script>
+            // Chatbot logic
+            function toggleChatbot() {
+                var widget = document.getElementById('chatbot-widget');
+                widget.classList.toggle('open');
+            }
+            document.getElementById('chatbot-header').onclick = toggleChatbot;
+            document.getElementById('chatbot-close').onclick = function(e) {
+                e.stopPropagation();
+                document.getElementById('chatbot-widget').classList.remove('open');
+            };
+            function sendMessage() {
+                var input = document.getElementById('chatbot-input');
+                var msg = input.value.trim();
+                if (!msg) return false;
+                appendMessage('user', msg);
+                input.value = '';
+                setTimeout(function() {
+                    botReply(msg);
+                }, 600);
+                return false;
+            }
+            function appendMessage(sender, text) {
+                var messages = document.getElementById('chatbot-messages');
+                var div = document.createElement('div');
+                div.className = 'chatbot-message';
+                var bubble = document.createElement('div');
+                bubble.className = sender === 'user' ? 'chatbot-user' : 'chatbot-bot';
+                bubble.textContent = text;
+                div.appendChild(bubble);
+                messages.appendChild(div);
+                messages.scrollTop = messages.scrollHeight;
+            }
+            function botReply(msg) {
+                msg = msg.toLowerCase();
+                let reply = "Sorry, I didn't understand. Please try asking about products, orders, or help.";
+                if (msg.includes('hello') || msg.includes('hi')) {
+                    reply = "Hello! 👋 How can I help you today?";
+                } else if (msg.includes('order')) {
+                    reply = "You can place an order by clicking on 'Place order' above or browsing our products!";
+                } else if (msg.includes('dress') || msg.includes('product')) {
+                    reply = "We have a wide range of dresses and products. What are you looking for?";
+                } else if (msg.includes('price')) {
+                    reply = "All prices are listed with the products. Let me know if you want to know about a specific item!";
+                } else if (msg.includes('return')) {
+                    reply = "We offer 7 days easy return on most products. Need help with a return?";
+                } else if (msg.includes('supplier')) {
+                    reply = "To become a supplier, click on 'Become a supplier' at the top.";
+                } else if (msg.includes('thank')) {
+                    reply = "You're welcome! 😊";
+                }
+                appendMessage('bot', reply);
+            }
+            window.onload = function() {
+                document.getElementById('chatbot-widget').classList.add('open');
+                appendMessage('bot', "Hi! 👋 I'm your shopping assistant. How can I help you?");
+            };
+
+            // Voice recognition for navigation
+            const micBtn = document.getElementById('mic-btn');
+            let recognition;
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.lang = 'en-US';
+                recognition.interimResults = false;
+                recognition.maxAlternatives = 1;
+
+                micBtn.onclick = function() {
+                    if (micBtn.classList.contains('listening')) {
+                        recognition.stop();
+                        micBtn.classList.remove('listening');
+                        return;
+                    }
+                    recognition.start();
+                    micBtn.classList.add('listening');
+                };
+
+                recognition.onresult = function(event) {
+                    micBtn.classList.remove('listening');
+                    const transcript = event.results[0][0].transcript.toLowerCase();
+                    if (transcript.includes('kids')) {
+                        window.location.href = "praveena3 kids.html";
+                    } else if (transcript.includes('men')) {
+                        window.location.href = "menss.html";
+                    } else if (transcript.includes('women')) {
+                        window.location.href = "praveena 1women.html";
+                    } else if (transcript.includes('home') || transcript.includes('kitchen')) {
+                        window.location.href = "kitchen.html";
+                    } else if (transcript.includes('beauty')) {
+                        window.location.href = "beauty.html";
+                    } else if (transcript.includes('foot wear') || transcript.includes('shoes')) {
+                        window.location.href = "foot wear.html";
+                    } else if (transcript.includes('place order')) {
+                        window.location.href = "placing oder.html";
+                    } else {
+                        alert("Sorry, I didn't catch that. Try saying: 'kids wear', 'men', 'women', 'kitchen', 'beauty', 'foot wear', or 'place order'.");
+                    }
+                };
+
+                recognition.onerror = function(event) {
+                    micBtn.classList.remove('listening');
+                    alert('Voice recognition error: ' + event.error);
+                };
+            } else {
+                micBtn.onclick = function() {
+                    alert('Sorry, your browser does not support voice recognition.');
+                };
+            }
+        </script>
+    </body>
+</html>
